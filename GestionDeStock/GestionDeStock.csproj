@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.SqlServer.Types.170.700.9-ctp2p0\build\net472\Microsoft.SqlServer.Types.props" Condition="Exists('..\packages\Microsoft.SqlServer.Types.170.700.9-ctp2p0\build\net472\Microsoft.SqlServer.Types.props')" />
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E50E0548-93ED-488D-AFE1-FBEEE84A57E4}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GestionDeStock</RootNamespace>
+    <AssemblyName>GestionDeStock</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1001\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Server, Version=1.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Server.1.0.0\lib\net46\Microsoft.SqlServer.Server.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.170.700.9-ctp2p0\lib\net472\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BL\CLS_Categorie.cs" />
+    <Compile Include="BL\CLS_Client.cs" />
+    <Compile Include="BL\CLS_Commande_DetailCommande.cs" />
+    <Compile Include="BL\CLS_Connexion.cs" />
+    <Compile Include="BL\CLS_Dashboard.cs" />
+    <Compile Include="BL\CLS_DashboardModels.cs" />
+    <Compile Include="BL\CLS_Produit.cs" />
+    <Compile Include="BL\D_Commande.cs" />
+    <Compile Include="Categorie.cs">
+      <DependentUpon>DbStock.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Client.cs">
+      <DependentUpon>DbStock.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Commande.cs">
+      <DependentUpon>DbStock.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbStock.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DbStock.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbStock.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DbStock.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DbStock.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DbStock.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Details_Commande.cs">
+      <DependentUpon>DbStock.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Ajouter_Modifier_Client.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Ajouter_Modifier_Client.Designer.cs">
+      <DependentUpon>FRM_Ajouter_Modifier_Client.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Ajoute_Modifier_Categorie.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Ajoute_Modifier_Categorie.Designer.cs">
+      <DependentUpon>FRM_Ajoute_Modifier_Categorie.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\frm_Client_Commande.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\frm_Client_Commande.Designer.cs">
+      <DependentUpon>frm_Client_Commande.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Connexion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Connexion.Designer.cs">
+      <DependentUpon>FRM_Connexion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Details_Commande.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Details_Commande.Designer.cs">
+      <DependentUpon>FRM_Details_Commande.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Menu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Menu.Designer.cs">
+      <DependentUpon>FRM_Menu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Ajoute_Modifier_Produit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Ajoute_Modifier_Produit.Designer.cs">
+      <DependentUpon>FRM_Ajoute_Modifier_Produit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Photo_Produit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Photo_Produit.Designer.cs">
+      <DependentUpon>FRM_Photo_Produit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\FRM_Produit_Commande.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PL\FRM_Produit_Commande.Designer.cs">
+      <DependentUpon>FRM_Produit_Commande.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Categorie.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Categorie.Designer.cs">
+      <DependentUpon>USER_Liste_Categorie.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Client.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Client.Designer.cs">
+      <DependentUpon>USER_Liste_Client.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Commande.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Commande.Designer.cs">
+      <DependentUpon>USER_Liste_Commande.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Dashboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Dashboard.Designer.cs">
+      <DependentUpon>USER_Liste_Dashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Produits.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PL\USER_Liste_Produits.Designer.cs">
+      <DependentUpon>USER_Liste_Produits.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Produit.cs">
+      <DependentUpon>DbStock.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RAP\FRM_RAPPORT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RAP\FRM_RAPPORT.Designer.cs">
+      <DependentUpon>FRM_RAPPORT.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilisateur.cs">
+      <DependentUpon>DbStock.tt</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="PL\USER_Liste_Dashboard.resx">
+      <DependentUpon>USER_Liste_Dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RAP\RPT_Commande.rdlc" />
+    <EmbeddedResource Include="PL\FRM_Ajouter_Modifier_Client.resx">
+      <DependentUpon>FRM_Ajouter_Modifier_Client.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\FRM_Ajoute_Modifier_Categorie.resx">
+      <DependentUpon>FRM_Ajoute_Modifier_Categorie.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\frm_Client_Commande.resx">
+      <DependentUpon>frm_Client_Commande.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\FRM_Connexion.resx">
+      <DependentUpon>FRM_Connexion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\FRM_Details_Commande.resx">
+      <DependentUpon>FRM_Details_Commande.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\FRM_Menu.resx">
+      <DependentUpon>FRM_Menu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\FRM_Ajoute_Modifier_Produit.resx">
+      <DependentUpon>FRM_Ajoute_Modifier_Produit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\FRM_Photo_Produit.resx">
+      <DependentUpon>FRM_Photo_Produit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\FRM_Produit_Commande.resx">
+      <DependentUpon>FRM_Produit_Commande.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\USER_Liste_Categorie.resx">
+      <DependentUpon>USER_Liste_Categorie.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\USER_Liste_Client.resx">
+      <DependentUpon>USER_Liste_Client.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\USER_Liste_Commande.resx">
+      <DependentUpon>USER_Liste_Commande.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PL\USER_Liste_Produits.resx">
+      <DependentUpon>USER_Liste_Produits.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="RAP\FRM_RAPPORT.resx">
+      <DependentUpon>FRM_RAPPORT.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RAP\RPT_LISTES_CATEGORIE.rdlc" />
+    <EmbeddedResource Include="RAP\RPT_LISTES_PRODUITS.rdlc" />
+    <EmbeddedResource Include="RAP\RPT_Produit.rdlc" />
+    <EntityDeploy Include="DbStock.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DbStock.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DbStock.edmx.diagram">
+      <DependentUpon>DbStock.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\Categorie.datasource" />
+    <None Include="Properties\DataSources\Details_Commande.datasource" />
+    <None Include="Properties\DataSources\Produit.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DbStock.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>DbStock.Context.cs</LastGenOutput>
+      <DependentUpon>DbStock.edmx</DependentUpon>
+    </Content>
+    <Content Include="DbStock.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DbStock.edmx</DependentUpon>
+      <LastGenOutput>DbStock.cs</LastGenOutput>
+    </Content>
+    <Content Include="Icon\Actions-list-add-icon.png" />
+    <Content Include="Icon\adresse.png" />
+    <Content Include="Icon\Apple-iPhone-7-128-Go-4-7-Rouge.jpg" />
+    <Content Include="Icon\Button-Delete-icon.png" />
+    <Content Include="Icon\c05477854.png" />
+    <Content Include="Icon\Categorie.png" />
+    <Content Include="Icon\Categorize.ico" />
+    <Content Include="Icon\Categorize_32.png" />
+    <Content Include="Icon\Close-2-icon.png" />
+    <Content Include="Icon\Connected_16.png" />
+    <Content Include="Icon\connectmode.png" />
+    <Content Include="Icon\Copier.png" />
+    <Content Include="Icon\Country_32.png" />
+    <Content Include="Icon\customer-people.jpg" />
+    <Content Include="Icon\customer-service-icon.png" />
+    <Content Include="Icon\deconnect.png" />
+    <Content Include="Icon\Deconnecte.png" />
+    <Content Include="Icon\dell.jpg" />
+    <Content Include="Icon\Download.png" />
+    <Content Include="Icon\Epson.jpg" />
+    <Content Include="Icon\Excel-icon.png" />
+    <Content Include="Icon\Gmail_32.png" />
+    <Content Include="Icon\ImpriCanon.jpg" />
+    <Content Include="Icon\Imprimer.png" />
+    <Content Include="Icon\iphone 4.jpg" />
+    <Content Include="Icon\iphone 4s.jpg" />
+    <Content Include="Icon\iphone 5.jpg" />
+    <Content Include="Icon\iphone 5s.jpg" />
+    <Content Include="Icon\iphone 6.jpg" />
+    <Content Include="Icon\iphone 6plus.jpg" />
+    <Content Include="Icon\iphone 6s.jpg" />
+    <Content Include="Icon\iphone s6plus.jpg" />
+    <Content Include="Icon\iphone4c.jpg" />
+    <Content Include="Icon\iphone7plus.png" />
+    <Content Include="Icon\iphonex.jpg" />
+    <Content Include="Icon\k.png" />
+    <Content Include="Icon\login_32.png" />
+    <Content Include="Icon\MACBOOKPRO.jpg" />
+    <Content Include="Icon\Menu_32.png" />
+    <Content Include="Icon\Motdepasse_32.png" />
+    <Content Include="Icon\notebook-xps-13-polaris-pdp-design-3.jpg" />
+    <Content Include="Icon\Office-Client-Male-Light-icon.png" />
+    <Content Include="Icon\pc acer.jpg" />
+    <Content Include="Icon\pcmsi.jpeg" />
+    <Content Include="Icon\pctoshiba.jpg" />
+    <Content Include="Icon\Pdpkeyfeature-sm-g920azdaatt-600x600-C1-062016.jpg" />
+    <Content Include="Icon\Phone_32.png" />
+    <Content Include="Icon\Pictures-icon.png" />
+    <Content Include="Icon\print-icon.png" />
+    <Content Include="Icon\prix_32.png" />
+    <Content Include="Icon\product_32.png" />
+    <Content Include="Icon\Quantie_32.png" />
+    <Content Include="Icon\Recycle-iconaaa.png" />
+    <Content Include="Icon\Refresh-icon.png" />
+    <Content Include="Icon\samsung s5.jpg" />
+    <Content Include="Icon\samsung s7.jpg" />
+    <Content Include="Icon\samsung s8 plus.png" />
+    <Content Include="Icon\samsung s8.jpg" />
+    <Content Include="Icon\search.png" />
+    <Content Include="Icon\Settings_32.png" />
+    <Content Include="Icon\shop-cart-add-icon.png" />
+    <Content Include="Icon\shopping-icon.png" />
+    <Content Include="Icon\Shutdown_32.png" />
+    <Content Include="Icon\SM-T580NZKAXAR-02-71016.jpg" />
+    <Content Include="Icon\Subtract_32.png" />
+    <Content Include="Icon\ville_32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Ce projet fait référence à des packages NuGet qui sont manquants sur cet ordinateur. Utilisez l'option de restauration des packages NuGet pour les télécharger. Pour plus d'informations, consultez http://go.microsoft.com/fwlink/?LinkID=322105. Le fichier manquant est : {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.SqlServer.Types.170.700.9-ctp2p0\build\net472\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.SqlServer.Types.170.700.9-ctp2p0\build\net472\Microsoft.SqlServer.Types.props'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+</Project>
